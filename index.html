@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jake Kegley · ServiceNow &amp; AI Builder</title>
+  <meta name="description" content="Jake Kegley builds ServiceNow scoped apps that put AI to work on real platform processes: change impact, guided intake, compliance and more.">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9198a1;
+      --accent: #62d84e;
+      --accent-2: #58a6ff;
+      --radius: 12px;
+      --max: 980px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --panel: #f6f8fa;
+        --border: #d1d9e0;
+        --text: #1f2328;
+        --muted: #59636e;
+        --accent: #1a7f37;
+        --accent-2: #0969da;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    nav .brand { font-weight: 600; color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+    nav ul a { color: var(--muted); font-size: 14px; }
+    nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    header.hero { padding: 88px 0 64px; }
+    .eyebrow { color: var(--accent); font: 600 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; }
+    h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.1; margin: 14px 0 18px; letter-spacing: -0.02em; }
+    .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px;
+      border: 1px solid var(--border); color: var(--text); background: var(--panel);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--muted); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #0d1117; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    /* Sections */
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.01em; }
+    .section-intro { color: var(--muted); margin: 0 0 32px; max-width: 640px; }
+
+    /* Highlights */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .stat strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    /* Projects */
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card .tagline { color: var(--text); font-weight: 500; margin: 0 0 10px; }
+    .card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+    .card ul { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 14px; }
+    .card ul li { margin-bottom: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .tag {
+      font: 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      padding: 5px 8px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .card .links { margin-top: auto; display: flex; gap: 16px; font-size: 14px; font-weight: 600; }
+
+    /* Experience */
+    .timeline { position: relative; margin: 0; padding: 0 0 0 24px; list-style: none; }
+    .timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+    .timeline li { position: relative; padding-bottom: 32px; }
+    .timeline li:last-child { padding-bottom: 0; }
+    .timeline li::before {
+      content: ""; position: absolute; left: -24px; top: 7px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .role { font-weight: 600; font-size: 17px; }
+    .org { color: var(--muted); }
+    .when { color: var(--muted); font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .timeline p { margin: 6px 0 0; color: var(--muted); max-width: 680px; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+    .skills h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+    .skills .tags { margin: 0; }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 640px) {
+      nav ul { gap: 14px; }
+      nav ul li.hide-sm { display: none; }
+      header.hero { padding: 56px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top">Jake Kegley</a>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="wrap">
+      <div class="eyebrow">// ServiceNow · AI · Platform Engineering</div>
+      <h1>I build ServiceNow apps that put AI to work on real processes.</h1>
+      <p class="lede">
+        Scoped applications that take the guesswork out of change, intake and compliance.
+        Every app is designed to be explainable, safe when things fail, and easy for admins to own.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/jkegley">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/jake-kegley-143862108">LinkedIn</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="highlights">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><strong>4 ServiceNow scoped apps</strong><span>Built with the ServiceNow SDK (Fluent)</span></div>
+        <div class="stat"><strong>LLM-in-the-loop design</strong><span>Claude &amp; Copilot integrated behind validated, auditable APIs</span></div>
+        <div class="stat"><strong>CMDB-aware automation</strong><span>Dependency routing and relationship discovery via IRE</span></div>
+        <div class="stat"><strong>Admin-first docs</strong><span>Every project ships with a manual and a project site</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="section-intro">A selection of what I've been building. Each one links to its source and, where available, its project site.</p>
+
+      <div class="projects">
+
+        <article class="card">
+          <h3>Change Impact Agent</h3>
+          <p class="tagline">Find out which teams a change will touch, and get their approval before it ships.</p>
+          <p>Reads every normal change as it enters Assess, routes known CMDB dependencies, and asks an AI model which other services the plan is likely to affect.</p>
+          <ul>
+            <li>Model can only name services from a cached catalog; anything else is dropped and logged</li>
+            <li>Confirmed detections become new CMDB relationships through IRE</li>
+            <li>Falls back to CAB on failure, at about $0.02 per assessment</li>
+          </ul>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Fluent SDK</span><span class="tag">Claude</span><span class="tag">CMDB</span></div>
+          <div class="links">
+            <a href="https://jkegley.github.io/ServiceNow-Change-Agent/">Project site →</a>
+            <a href="https://github.com/jkegley/ServiceNow-Change-Agent">Source</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Guided Intake</h3>
+          <p class="tagline">Replace static forms with AI-coached interviews.</p>
+          <p>An assistant interviews the requester, explains why each answer matters, and probes vague answers, so assessors get what they need the first time.</p>
+          <ul>
+            <li>Works with Claude, Microsoft Copilot or a portal widget through one REST API</li>
+            <li>Readiness scores are plain arithmetic, not an AI judgment</li>
+            <li>Per-process privacy policy for what gets stored</li>
+          </ul>
+          <div class="tags"><span class="tag">Scripted REST</span><span class="tag">Claude</span><span class="tag">Copilot</span><span class="tag">Service Portal</span></div>
+          <div class="links">
+            <a href="https://jkegley.github.io/ServiceNow-Guided-Intake/">Project site →</a>
+            <a href="https://github.com/jkegley/ServiceNow-Guided-Intake">Source</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Dealer Audit &amp; Monitoring</h3>
+          <p class="tagline">Evidence-backed compliance audits across a dealer network.</p>
+          <p>Versioned, weighted checklists that rescore on every answer, findings that raise themselves, and a live scorecard and risk tier for every dealer.</p>
+          <ul>
+            <li>Weighted scoring where a failed critical control can't be averaged away</li>
+            <li>Explainable, rule-based risk tiers with manual override</li>
+            <li>Daily alerts for expiring licences and overdue findings</li>
+          </ul>
+          <div class="tags"><span class="tag">Fluent SDK</span><span class="tag">Scoring engine</span><span class="tag">Dashboards</span><span class="tag">MIT</span></div>
+          <div class="links">
+            <a href="https://jkegley.github.io/DealerCompliance/">Project site →</a>
+            <a href="https://github.com/jkegley/ServiceNow-Dealer-Compliance">Source</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>ServiceNow DataGen</h3>
+          <p class="tagline">Realistic demo data for ServiceNow instances.</p>
+          <!-- TODO: add a sentence or two about what DataGen generates and how it's used -->
+          <p>A data generator for populating demo and development instances, so apps can be shown and tested against believable records.</p>
+          <div class="tags"><span class="tag">ServiceNow</span><span class="tag">Demo data</span></div>
+          <div class="links">
+            <a href="https://github.com/jkegley/ServiceNow-DataGen">Source</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="section-intro">More than a decade turning business processes into platforms, the last seven years on ServiceNow.</p>
+
+      <ol class="timeline">
+        <li>
+          <div class="role">Manager, Enterprise Cloud Applications <span class="org">· Credit Acceptance</span></div>
+          <div class="when">Dec 2024 – Present · Remote</div>
+          <p>Own the ServiceNow platform and lead its team of developers. Implemented HAM Pro and SAM Pro, Third-Party Risk Management, Employee Service Center, and AI orchestration and enablement. Matured HRSD, ITSM, ITOM and Information Security, and built custom MCP, API and web service integrations alongside custom AI tools and agents.</p>
+        </li>
+        <li>
+          <div class="role">ServiceNow Architect <span class="org">· HP</span></div>
+          <div class="when">Nov 2022 – Nov 2024 · Remote</div>
+          <p>Planned and ran the migration of ITSM processes from a legacy ServiceNow instance onto HP's. Harmonized and integrated many business systems and processes, mapped legacy SOX controls to HP narratives, and built and configured on the HP instance.</p>
+        </li>
+        <li>
+          <div class="role">Manager / Senior Systems Architect, Service Delivery &amp; Collaboration Tools <span class="org">· Poly</span></div>
+          <div class="when">Mar 2019 – Nov 2022 · Westminster, CO</div>
+          <p>Sole developer, architect and administrator of a ServiceNow instance serving 8,000+ users. Grew it from a basic IT ticketing system into a global service and collaboration platform, with custom apps for HR, Payroll, Procurement, Audit Compliance and Sales Compensation. Ran every platform upgrade from New Orleans through Washington D.C., and managed a team of developers supporting Microsoft Power Platform and SharePoint.</p>
+        </li>
+        <li>
+          <div class="role">IT PMO Administrator <span class="org">· Polycom</span></div>
+          <div class="when">Oct 2017 – Mar 2019 · Westminster, CO</div>
+          <p>Administered CA PPM and owned IT project governance and process improvement: customization, reporting, automation and end-user training.</p>
+        </li>
+        <li>
+          <div class="role">CA PPM Consultant <span class="org">· Endeavor Colorado</span></div>
+          <div class="when">Jun 2013 – Oct 2017</div>
+          <p>Implemented, configured and customized CA PPM (Clarity) for clients. Ran requirements workshops, built custom portlets and reports, delivered ETL and integration work, and drove user adoption through training.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="section-intro">The tools I reach for most.</p>
+      <div class="skills">
+        <div>
+          <h3>ServiceNow</h3>
+          <div class="tags">
+            <span class="tag">ServiceNow SDK / Fluent</span><span class="tag">Scoped apps</span><span class="tag">ITSM / Change</span>
+            <span class="tag">ITOM</span><span class="tag">HRSD &amp; Employee Center</span><span class="tag">HAM / SAM Pro</span><span class="tag">TPRM</span><span class="tag">Information Security</span>
+            <span class="tag">CMDB &amp; IRE</span><span class="tag">Flow Designer</span><span class="tag">Scripted REST</span><span class="tag">Service Portal</span>
+          </div>
+        </div>
+        <div>
+          <h3>AI &amp; Integration</h3>
+          <div class="tags">
+            <span class="tag">Claude API</span><span class="tag">Microsoft Copilot</span><span class="tag">MCP</span>
+            <span class="tag">AI agents &amp; tools</span><span class="tag">REST &amp; web service integrations</span><span class="tag">Prompt &amp; output validation</span>
+          </div>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <div class="tags">
+            <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Flask</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div>
+        <strong style="color:var(--text)">Let's talk.</strong>
+        Find me on <a href="https://www.linkedin.com/in/jake-kegley-143862108">LinkedIn</a> or <a href="https://github.com/jkegley">GitHub</a>.
+        <!-- TODO: add an email here if you want to be contacted directly -->
+      </div>
+      <div>© <span id="yr">2026</span> Jake Kegley</div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>
